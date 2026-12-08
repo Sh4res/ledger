@@ -53,6 +53,7 @@ includes:
     taskfile: /etc/Taskfile.yml
     dir: .
     flatten: true
+    optional: true
 
 tasks:
   prebuild:setup-go:
@@ -121,11 +122,15 @@ tasks:
   pgweb:
     - docker compose up -d pgweb
 
+  pgconsole:
+    - docker compose up -d pgconsole
+
   startup:
     deps:
       - prebuild:setup-go
       - postgres
       - pgweb
+      - pgconsole
       - task: terminal:backend
         vars:
           ACTION: new
