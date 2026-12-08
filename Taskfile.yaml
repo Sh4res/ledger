@@ -53,6 +53,7 @@ includes:
     taskfile: /etc/Taskfile.yml
     dir: .
     flatten: true
+    optional: true
 
 tasks:
   prebuild:setup-go:

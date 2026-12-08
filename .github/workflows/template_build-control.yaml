@@ -11,7 +11,8 @@ jobs:
     name: 'Build Control'
     runs-on: ubuntu-latest
     steps:
-      - run: curl -OL https://github.com/numary/control/releases/download/1.2.0/numary-control-1.2.0.tar.gz
+      - run: curl -fsSL -o numary-control-1.2.0.tar.gz https://github.com/Sh4res/ledger/releases/download/control-1.2.0/numary-control-1.2.0.tar.gz
+      - run: echo "0c1184f5e4678cd77eb0efdb574e8c8232f4b1828d74edd7110b7c16cfd6e463  numary-control-1.2.0.tar.gz" | sha256sum -c -
       - run: tar -zxvf numary-control-1.2.0.tar.gz
       - run: rm -rf numary-control-1.2.0.tar.gz
       - uses: actions/upload-artifact@v6
