@@ -65,3 +65,16 @@ services:
     read_only: true
     tmpfs:
       - /tmp
+
+  pgconsole:
+    image: pgplex/pgconsole:1.3.0@sha256:2ddcb3c05f4355e46964841b50f3ebb4d4da41b907fcfa15b154090a18d9b1ee
+    # Bypass the image entrypoint: it starts demo mode (no auth, sample DB) when the config file is missing.
+    entrypoint: ["node", "dist/server.mjs", "--config", "/etc/pgconsole.toml"]
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:9876:9876
+    volumes:
+      - ./pgconsole.toml:/etc/pgconsole.toml:ro
+    read_only: true
+    tmpfs:
+      - /tmp

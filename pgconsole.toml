@@ -1,0 +1,21 @@
+# Local pgconsole for the Coder workspace (no [auth]: the Coder app is owner-only).
+
+[[connections]]
+id = "ledger"
+name = "ledger"
+host = "postgres"
+port = 5432
+database = "ledger"
+username = "ledger"
+password = "ledger"
+ssl_mode = "disable"
+
+[[connections]]
+id = "postgres"
+name = "postgres"
+host = "postgres"
+port = 5432
+database = "postgres"
+username = "ledger"
+password = "ledger"
+ssl_mode = "disable"
