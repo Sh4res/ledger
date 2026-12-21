@@ -119,9 +119,6 @@ tasks:
             {{.TASK_DIR}}
           CMD: clear && source ~/.profile && history -c
 
-  pgweb:
-    - docker compose up -d pgweb
-
   pgconsole:
     - docker compose up -d pgconsole
 
@@ -129,7 +126,6 @@ tasks:
     deps:
       - prebuild:setup-go
       - postgres
-      - pgweb
       - pgconsole
       - task: terminal:backend
         vars:
